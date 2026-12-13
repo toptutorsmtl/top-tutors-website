@@ -1,0 +1,13 @@
+{
+  "name": "top-tutors-website",
+  "private": true,
+  "type": "module",
+  "description": "Top Tutors MTL website and the Sec 4 ministry exam practice tool (practice/).",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

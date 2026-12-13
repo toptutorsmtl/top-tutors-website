@@ -1,2 +1,3 @@
 # API keys for Claude Code skills (e.g. launch-video voice services)
 .env
+node_modules/

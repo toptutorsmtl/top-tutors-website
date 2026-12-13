@@ -85,7 +85,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 5% 4rem; }
   background: var(--navy); color: var(--white); border-radius: 16px; padding: 1.6rem;
   box-shadow: var(--shadow); position: relative; overflow: hidden;
 }
-.stat-card::after { content: ''; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: rgba(200, 148, 26, .18); }
 .stat-card h2 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--gold-light); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; position: relative; z-index: 1; }
 .stats div { background: rgba(255, 255, 255, .07); border-radius: 10px; padding: .8rem .6rem; text-align: center; }
@@ -135,6 +134,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 5% 4rem; }
 .panel + .panel { margin-top: 1.25rem; }
 .panel h2 { font-size: 1.15rem; color: var(--navy); margin-bottom: .9rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { position: relative; }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
 .chip span {
   display: inline-block; padding: .5rem .9rem; border-radius: 999px; border: 1px solid var(--border);

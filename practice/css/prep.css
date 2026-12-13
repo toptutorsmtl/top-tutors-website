@@ -70,6 +70,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 5% 4rem; }
 .btn-gold:hover { background: var(--gold-light); }
 .btn-ghost { background: var(--white); border-color: var(--border); color: var(--navy); }
 .btn-ghost:hover { border-color: var(--navy); }
+.btn-danger { background: var(--red); color: var(--white); }
+.btn-danger:hover { filter: brightness(1.1); }
+.modal-bg.ask { z-index: 110; }
 .btn-small { padding: .45rem .8rem; font-size: .85rem; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; }
 .link { background: none; border: none; color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

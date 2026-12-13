@@ -548,6 +548,29 @@ function check() {
   renderSession();
 }
 
+function ask(message, okLabel = 'OK', danger = false) {
+  return new Promise((resolve) => {
+    document.querySelector('.modal-bg.ask')?.remove();
+    const bg = document.createElement('div');
+    bg.className = 'modal-bg ask';
+    bg.innerHTML = `<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="ask-msg">
+      <p id="ask-msg" style="font-size:1rem;color:var(--navy)">${escapeHTML(message)}</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-ans="0">Cancel</button>
+        <button class="btn ${danger ? 'btn-danger' : 'btn-gold'}" data-ans="1">${escapeHTML(okLabel)}</button>
+      </div></div>`;
+    const done = (v) => { bg.remove(); document.removeEventListener('keydown', onKey, true); resolve(v); };
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(false); } };
+    bg.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ans]');
+      if (e.target === bg) done(false); else if (b) done(b.dataset.ans === '1');
+    });
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(bg);
+    bg.querySelector('[data-ans="1"]').focus();
+  });
+}
+
 function showNavigator() {
   const s = db.active, tutor = s.mode === 'tutor';
   const unanswered = s.responses.filter((r) => r.value === null || r.value === '').length;
@@ -575,7 +598,10 @@ function showNavigator() {
     if (e.target === bg || t?.dataset.act === 'close') bg.remove();
     else if (t?.dataset.goto) { bg.remove(); go(Number(t.dataset.goto)); }
     else if (t?.dataset.act === 'finish') {
-      if (!tutor && unanswered && !confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+      if (!tutor && unanswered) {
+        ask(`You have ${unanswered} unanswered question(s). Submit anyway?`, 'Submit exam').then((ok) => { if (ok) { bg.remove(); finish(); } });
+        return;
+      }
       bg.remove(); finish();
     }
   });
@@ -719,10 +745,10 @@ app.addEventListener('click', (e) => {
     case 'nav': showNavigator(); break;
     case 'finish': finish(); break;
     case 'exit':
-      if (confirm('Leave this session? Your answers are saved and you can resume from the home page.')) { save(); location.hash = '#/'; }
+      ask('Leave this session? Your answers are saved and you can resume from the home page.', 'Leave').then((ok) => { if (ok) { save(); location.hash = '#/'; } });
       break;
     case 'discard':
-      if (confirm('Discard the session in progress?')) { db.active = null; save(); route(); }
+      ask('Discard the session in progress?', 'Discard', true).then((ok) => { if (ok) { db.active = null; save(); route(); } });
       break;
     case 'review-missed': {
       const qs = shuffle(db.missed).slice(0, 20).map((q) => ({ ...q }));
@@ -736,9 +762,9 @@ app.addEventListener('click', (e) => {
       break;
     }
     case 'reset':
-      if (confirm('Erase all your saved progress, stats and mistakes on this device?')) {
-        db = { ...defaults(), prefs: db.prefs }; save(); route();
-      }
+      ask('Erase all your saved progress, stats and mistakes on this device?', 'Erase everything', true).then((ok) => {
+        if (ok) { db = { ...defaults(), prefs: db.prefs }; save(); route(); }
+      });
       break;
     default:
   }
